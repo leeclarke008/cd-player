@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\Audio\" />
+    <Folder Include="Assets\Images\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Icons\Eject.png" />
+    <Resource Include="Assets\Icons\Pause.png" />
+    <Resource Include="Assets\Icons\Play.png" />
+    <Resource Include="Assets\Icons\Restart.png" />
+    <Resource Include="Assets\Icons\SkipBack.png" />
+    <Resource Include="Assets\Icons\SkipForward.png" />
+    <Resource Include="Assets\Icons\Stop.png" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,119 @@
+﻿<UserControl x:Class="cdplayer.Views.ControlsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:viewModels="clr-namespace:cdplayer.ViewModels"
+             d:DataContext="{d:DesignInstance viewModels:ControlsViewModel, IsDesignTimeCreatable=True}"
+             mc:Ignorable="d" 
+             d:DesignHeight="160" d:DesignWidth="420">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        
+        <ItemsControl Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="7" ItemsSource="{Binding Controls}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" Columns="7"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Padding="10">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Name}" Value="Skip back">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Image Source="pack://application:,,,/cdplayer;component/Assets/Icons/SkipBack.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Command" Value="{Binding DataContext.SkipBackCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Name}" Value="Restart">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Image Source="pack://application:,,,/cdplayer;component/Assets/Icons/Restart.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Command" Value="{Binding DataContext.RestartCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Name}" Value="Stop">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Image Source="pack://application:,,,/cdplayer;component/Assets/Icons/Stop.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Command" Value="{Binding DataContext.StopCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Name}" Value="Play">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Image Source="pack://application:,,,/cdplayer;component/Assets/Icons/Play.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Command" Value="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Name}" Value="Pause">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Image Source="pack://application:,,,/cdplayer;component/Assets/Icons/Pause.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Command" Value="{Binding DataContext.PauseCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Name}" Value="Eject">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Image Source="pack://application:,,,/cdplayer;component/Assets/Icons/Eject.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Command" Value="{Binding DataContext.EjectCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Name}" Value="Skip forward">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Image Source="pack://application:,,,/cdplayer;component/Assets/Icons/SkipForward.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Command" Value="{Binding DataContext.SkipForwardCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="5" Background="Black">
+            <TextBlock FontFamily="Seven Segment" FontSize="50" Foreground="Red" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsPlaying}" Value="False">
+                                <Setter Property="Text" Value="NO DISC"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                <Setter Property="Text" Value="PLAY"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Grid>
+    </Grid>
+</UserControl>
