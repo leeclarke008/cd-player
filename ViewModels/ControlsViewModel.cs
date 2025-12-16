@@ -6,12 +6,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using cdplayer.Boilerplate;
+using cdplayer.Models;
 
 namespace cdplayer.ViewModels
 {
     public class ControlsViewModel : ViewModel
     {
-        public List<ButtonViewModel> Controls { get; private set; }
+        public List<ControlButton> Controls { get; private set; }
 
         public ICommand SkipBackCommand { get; }
         public ICommand RestartCommand { get; }
@@ -68,99 +69,99 @@ namespace cdplayer.ViewModels
 
         public ControlsViewModel()
         {
-            Controls = new List<ButtonViewModel>()
+            Controls = new List<ControlButton>()
             {
-                new ButtonViewModel("Skip back"),
-                new ButtonViewModel("Restart"),
-                new ButtonViewModel("Stop"),
-                new ButtonViewModel("Play"),
-                new ButtonViewModel("Pause"),
-                new ButtonViewModel("Eject"),
-                new ButtonViewModel("Skip forward")
+                new ControlButton("Skip back"),
+                new ControlButton("Restart"),
+                new ControlButton("Stop"),
+                new ControlButton("Play"),
+                new ControlButton("Pause"),
+                new ControlButton("Eject"),
+                new ControlButton("Skip forward")
             };
 
-            SkipBackCommand = new RelayCommand<ButtonViewModel>(SkipBack, CanSkipBack);
-            RestartCommand = new RelayCommand<ButtonViewModel>(Restart, CanRestart);
-            StopCommand = new RelayCommand<ButtonViewModel>(Stop, CanStop);
-            PlayCommand = new RelayCommand<ButtonViewModel>(Play, CanPlay);
-            PauseCommand = new RelayCommand<ButtonViewModel>(Pause, CanPause);
-            EjectCommand = new RelayCommand<ButtonViewModel>(Eject, CanEject);
-            SkipForwardCommand = new RelayCommand<ButtonViewModel>(SkipForward, CanSkipForward);
+            SkipBackCommand = new RelayCommand<ControlButton>(SkipBack, CanSkipBack);
+            RestartCommand = new RelayCommand<ControlButton>(Restart, CanRestart);
+            StopCommand = new RelayCommand<ControlButton>(Stop, CanStop);
+            PlayCommand = new RelayCommand<ControlButton>(Play, CanPlay);
+            PauseCommand = new RelayCommand<ControlButton>(Pause, CanPause);
+            EjectCommand = new RelayCommand<ControlButton>(Eject, CanEject);
+            SkipForwardCommand = new RelayCommand<ControlButton>(SkipForward, CanSkipForward);
         }
 
-        private void SkipBack(ButtonViewModel button)
+        private void SkipBack(ControlButton button)
         {
 
         }
 
-        private bool CanSkipBack(ButtonViewModel button)
+        private bool CanSkipBack(ControlButton button)
         {
-            return Controls is List<ButtonViewModel>; // PLACEHOLDER - REPLACE AT SOME POINT
+            return Controls is List<ControlButton>; // PLACEHOLDER - REPLACE AT SOME POINT
         }
 
-        private void Restart(ButtonViewModel button)
+        private void Restart(ControlButton button)
         {
             Restarted?.Invoke(this, EventArgs.Empty);
         }
 
-        private bool CanRestart(ButtonViewModel button)
+        private bool CanRestart(ControlButton button)
         {
             return IsPlaying || IsPaused;
         }
 
-        private void Stop(ButtonViewModel button)
+        private void Stop(ControlButton button)
         {
             Stopped?.Invoke(this, EventArgs.Empty);
             IsPlaying = false;
             IsPaused = false;
         }
 
-        private bool CanStop(ButtonViewModel button)
+        private bool CanStop(ControlButton button)
         {
             return IsPlaying || IsPaused;
         }
 
-        private void Play(ButtonViewModel button)
+        private void Play(ControlButton button)
         {
             IsPlaying = true;
             IsPaused = false;
             Played?.Invoke(this, EventArgs.Empty);
         }
 
-        private bool CanPlay(ButtonViewModel button)
+        private bool CanPlay(ControlButton button)
         {
             return !IsPlaying;
         }
 
-        private void Pause(ButtonViewModel button)
+        private void Pause(ControlButton button)
         {
             IsPlaying = false;
             IsPaused = true;
             Paused?.Invoke(this, EventArgs.Empty);
         }
 
-        private bool CanPause(ButtonViewModel button)
+        private bool CanPause(ControlButton button)
         {
             return IsPlaying;
         }
 
-        private void Eject(ButtonViewModel button)
+        private void Eject(ControlButton button)
         {
         }
 
-        private bool CanEject(ButtonViewModel button)
+        private bool CanEject(ControlButton button)
         {
-            return Controls is List<ButtonViewModel>; // PLACEHOLDER - REPLACE AT SOME POINT
+            return Controls is List<ControlButton>; // PLACEHOLDER - REPLACE AT SOME POINT
         }
 
-        private void SkipForward(ButtonViewModel button)
+        private void SkipForward(ControlButton button)
         {
 
         }
 
-        private bool CanSkipForward(ButtonViewModel button)
+        private bool CanSkipForward(ControlButton button)
         {
-            return Controls is List<ButtonViewModel>; // PLACEHOLDER - REPLACE AT SOME POINT
+            return Controls is List<ControlButton>; // PLACEHOLDER - REPLACE AT SOME POINT
         }
     }
 }

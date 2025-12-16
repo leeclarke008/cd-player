@@ -13,8 +13,6 @@ namespace cdplayer.ViewModels
     {
         public ControlsViewModel ControlsViewModel { get; set; }
         public CDRackViewModel CDRackViewModel { get; set; }
-        public SpeakerViewModel SpeakerViewModel { get; set; }
-        public TrayViewModel TrayViewModel { get; set; }
 
         WaveOutEvent Track = new WaveOutEvent();
 
@@ -23,8 +21,6 @@ namespace cdplayer.ViewModels
         {
             ControlsViewModel = new ControlsViewModel();
             CDRackViewModel = new CDRackViewModel();
-            SpeakerViewModel = new SpeakerViewModel();
-            TrayViewModel = new TrayViewModel();
 
             ControlsViewModel.Played += OnPlay;
             ControlsViewModel.Stopped += OnStop;

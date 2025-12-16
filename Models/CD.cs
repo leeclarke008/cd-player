@@ -6,13 +6,11 @@ using System.Text;
 using System.Threading.Tasks;
 using NAudio.Wave;
 
-namespace cdplayer.ViewModels
+namespace cdplayer.Models
 {
-    // THIS SHOULD BE A MODEL
-    
-    public class CDViewModel
+    public class CD
     {
-        public CDViewModel(string songName, string artist, string length, string filePath, string cdImage)
+        public CD(string songName, string artist, string length, string filePath, string cdImage)
         {
             this.SongName = songName;
             this.Artist = artist;

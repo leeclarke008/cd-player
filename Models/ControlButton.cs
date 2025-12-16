@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace cdplayer.ViewModels
+namespace cdplayer.Models
 {
-    public class ButtonViewModel
+    public class ControlButton
     {
-        public ButtonViewModel(string name)
+        public ControlButton(string name)
         {
             this.Name = name;
         }

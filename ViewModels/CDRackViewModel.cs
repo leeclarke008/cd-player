@@ -8,18 +8,21 @@ using System.Windows.Documents;
 using NAudio.Wave;
 using System.Windows.Input;
 using System.Diagnostics;
+using System.Security.Policy;
+using System.IO;
+using cdplayer.Models;
 
 namespace cdplayer.ViewModels
 {
     public class CDRackViewModel : ViewModel
     {
-        public List<CDViewModel> CDs { get; set; }
+        public List<CD> CDs { get; set; }
 
         public ICommand SelectCommand { get; }
         public event EventHandler Selected;
 
-        private CDViewModel _selectedCD;
-        public CDViewModel SelectedCD
+        private CD _selectedCD;
+        public CD SelectedCD
         {
             get => _selectedCD;
             set
@@ -46,26 +49,56 @@ namespace cdplayer.ViewModels
 
         public CDRackViewModel()
         {
-            CDs = new List<CDViewModel>()
+            string dir = Directory.GetCurrentDirectory();
+            string audio = $"{dir}\\Assets\\Audio";
+            string images = $"{dir}\\Assets\\Images";
+
+            CDs = new List<CD>()
             {
-                new CDViewModel("Coin Keeps Falling", "Operation 51", "05:23", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Audio\\Coin Keeps Falling.mp3", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Images\\vinyl-blue.png"),
-                new CDViewModel("One I Love", "Clavery", "03:16", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Audio\\One I Love.mp3", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Images\\vinyl-grey.png"),
-                new CDViewModel("Royalty-Free Jazz", "The Internet", "02:07", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Audio\\Jazz.mp3", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Images\\vinyl-groovy.png"),
-                new CDViewModel("Amygdala", "Lee Clarke", "06:15", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Audio\\Amygdala.mp3", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Images\\vinyl-orange.png"),
-                new CDViewModel("Burn Another Day", "Post-Operation 51", "03:50", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Audio\\Burn Another Day.mp3", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Images\\vinyl-red.png"),
-                new CDViewModel("Severed", "Post-Operation 51", "05:47", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Audio\\Severed.mp3", "D:\\Projects\\lclarke\\fun-projects\\C#\\cdplayer\\Assets\\Images\\vinyl-yellow.png")
+                new CD("Coin Keeps Falling",
+                        "Operation 51",
+                        "05:23",
+                        $"{audio}\\Coin Keeps Falling.mp3",
+                        $"{images}\\vinyl-blue.png"),
+                new CD("One I Love",
+                        "Clavery",
+                        "03:16",
+                        $"{audio}\\One I Love.mp3",
+                        $"{images}\\vinyl-grey.png"),
+                new CD("Royalty-Free Jazz",
+                        "The Internet",
+                        "02:07",
+                        $"{audio}\\Jazz.mp3",
+                        $"{images}\\vinyl-groovy.png"),
+                new CD("Amygdala",
+                        "Lee Clarke",
+                        "06:15",
+                        $"{audio}\\Amygdala.mp3",
+                        $"{images}\\vinyl-orange.png"),
+                new CD("Burn Another Day",
+                        "Post-Operation 51",
+                        "03:50",
+                        $"{audio}\\Burn Another Day.mp3",
+                        $"{images}\\vinyl-red.png"),
+                new CD("Severed",
+                        "Post-Operation 51",
+                        "05:47",
+                        $"{audio}\\Severed.mp3",
+                        $"{images}\\vinyl-yellow.png")
             };
 
             SelectedCD = null;
 
-            SelectCommand = new RelayCommand<CDViewModel>(SelectCD);
+            SelectCommand = new RelayCommand<CD>(SelectCD);
         }
 
-        private void SelectCD(CDViewModel selectedCD)
+        private void SelectCD(CD selectedCD)
         {
+            SelectedCD = null;
             SelectedCD = selectedCD;
             IsCDSelected = true;
             Debug.WriteLine(SelectedCD.SongName);
+            Debug.WriteLine(Directory.GetCurrentDirectory());
             Selected?.Invoke(this, EventArgs.Empty);
         }
     }
