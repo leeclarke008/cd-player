@@ -10,20 +10,14 @@ namespace cdplayer.Models
 {
     public class CD
     {
-        public CD(string songName, string artist, string length, string filePath, string cdImage)
+        public CD(string label, string filePath, string cdImage)
         {
-            this.SongName = songName;
-            this.Artist = artist;
-            this.Length = length;
+            this.Label = label;
             this.Audio = new AudioFileReader(filePath);
             this.CDImage = cdImage;
         }
         
-        public string SongName { get; private set; }
-
-        public string Artist { get; private set; }
-
-        public string Length { get; private set; }
+        public string Label { get; private set; }
 
         public AudioFileReader Audio { get; private set; }
 

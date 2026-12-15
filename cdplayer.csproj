@@ -9,16 +9,37 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Audio\blues.mp3" />
+    <None Remove="Assets\Audio\disco.mp3" />
+    <None Remove="Assets\Audio\techno.mp3" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="NAudio" Version="2.2.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Assets\Audio\" />
     <Folder Include="Assets\Images\" />
     <Folder Include="Models\" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Assets\Audio\blues.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audio\disco.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audio\techno.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+	  <Content Include="Assets\Audio\Jazz.mp3" CopyToOutputDirectory="PreserveNewest" />
+	  <Content Include="Assets\Audio\lift-music.mp3">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Assets\Audio\soft-piano.mp3">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
     <Resource Include="Assets\Icons\Eject.png" />
     <Resource Include="Assets\Icons\Pause.png" />
     <Resource Include="Assets\Icons\Play.png" />
@@ -29,24 +50,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Assets\Audio\Amygdala.mp3">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Assets\Audio\Burn Another Day.mp3">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Assets\Audio\Coin Keeps Falling.mp3">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Assets\Audio\Jazz.mp3">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Assets\Audio\One I Love.mp3">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Assets\Audio\Severed.mp3">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="Assets\Images\vinyl-blue.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

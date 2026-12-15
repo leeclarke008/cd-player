@@ -49,41 +49,29 @@ namespace cdplayer.ViewModels
 
         public CDRackViewModel()
         {
-            string dir = Directory.GetCurrentDirectory();
+            string dir = AppContext.BaseDirectory;
             string audio = $"{dir}\\Assets\\Audio";
             string images = $"{dir}\\Assets\\Images";
 
             CDs = new List<CD>()
             {
-                new CD("Coin Keeps Falling",
-                        "Operation 51",
-                        "05:23",
-                        $"{audio}\\Coin Keeps Falling.mp3",
+                new CD("Disco",
+                        $"{audio}\\disco.mp3",
                         $"{images}\\vinyl-blue.png"),
-                new CD("One I Love",
-                        "Clavery",
-                        "03:16",
-                        $"{audio}\\One I Love.mp3",
+                new CD("Techno",
+                        $"{audio}\\techno.mp3",
                         $"{images}\\vinyl-grey.png"),
-                new CD("Royalty-Free Jazz",
-                        "The Internet",
-                        "02:07",
+                new CD("Jazz",
                         $"{audio}\\Jazz.mp3",
                         $"{images}\\vinyl-groovy.png"),
-                new CD("Amygdala",
-                        "Lee Clarke",
-                        "06:15",
-                        $"{audio}\\Amygdala.mp3",
+                new CD("Blues",
+                        $"{audio}\\blues.mp3",
                         $"{images}\\vinyl-orange.png"),
-                new CD("Burn Another Day",
-                        "Post-Operation 51",
-                        "03:50",
-                        $"{audio}\\Burn Another Day.mp3",
+                new CD("Lift music",
+                        $"{audio}\\lift-music.mp3",
                         $"{images}\\vinyl-red.png"),
-                new CD("Severed",
-                        "Post-Operation 51",
-                        "05:47",
-                        $"{audio}\\Severed.mp3",
+                new CD("Soft piano",
+                        $"{audio}\\soft-piano.mp3",
                         $"{images}\\vinyl-yellow.png")
             };
 
@@ -97,7 +85,7 @@ namespace cdplayer.ViewModels
             SelectedCD = null;
             SelectedCD = selectedCD;
             IsCDSelected = true;
-            Debug.WriteLine(SelectedCD.SongName);
+            Debug.WriteLine(SelectedCD.Label);
             Debug.WriteLine(Directory.GetCurrentDirectory());
             Selected?.Invoke(this, EventArgs.Empty);
         }

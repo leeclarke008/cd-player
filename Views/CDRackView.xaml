@@ -19,10 +19,8 @@
                 <DataTemplate>
                     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Image Source="{Binding CDImage}" Width="160" Height="140"/>
-                        <TextBlock Text="{Binding SongName}" FontSize="8" Foreground="White" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-                        <TextBlock Text="{Binding Artist}" FontSize="8" Foreground="White" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                        <TextBlock Text="{Binding Label}" FontSize="8" Foreground="White" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                         <Button Content="Select" Width="50" VerticalAlignment="Center" Command="{Binding DataContext.SelectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
-                        <TextBlock Text="{Binding Length}" FontSize="8" Foreground="White" HorizontalAlignment="Center" Margin="0,115,0,0"/>
                     </Grid>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
